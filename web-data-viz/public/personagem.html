@@ -41,8 +41,7 @@
 
     <section class="detalhamento-personagem">
         <div class="img-personagem">
-            <model-viewer src="" alt="" camera-controls
-                auto-rotate style="width: 750px; height: 750px;">
+            <model-viewer src="" alt="" camera-controls auto-rotate style="width: 750px; height: 750px;">
             </model-viewer>
         </div>
 
@@ -86,8 +85,8 @@
         </div>
 
         <div class="img-ods">
-                <img src="./assets/imgs/ODS_10.webp" alt="ODS 10 - Redução das desigualdades" width="50px" height="50px">
-            </div>
+            <img src="./assets/imgs/ODS_10.webp" alt="ODS 10 - Redução das desigualdades" width="50px" height="50px">
+        </div>
 
         <div class="linha-footer"></div>
 
@@ -101,59 +100,50 @@
 
     <script src="js/personagens.js"></script>
     <script>
-        // Preenche a página com os dados do personagem selecionado via query string
-        (function () {
-            const params = new URLSearchParams(window.location.search);
-            const rawId = params.get('personagem') || 'mcqueen';
+        // Identifica o personagem selecionado
+        let id = 'mcqueen';
 
-            if (typeof personagens === 'undefined') {
-                console.warn('Objeto personagens não encontrado');
-                return;
-            }
+        if (window.location.search.includes('mate')) {
+            id = 'mate';
+        } else if (window.location.search.includes('sally')) {
+            id = 'sally';
+        } else if (window.location.search.includes('hudsonHornet')) {
+            id = 'hudsonHornet';
+        } else if (window.location.search.includes('luigi')) {
+            id = 'luigi';
+        } else if (window.location.search.includes('guido')) {
+            id = 'guido';
+        } else if (window.location.search.includes('rei')) {
+            id = 'rei';
+        } else if (window.location.search.includes('chick')) {
+            id = 'chick';
+        } else if (window.location.search.includes('finn')) {
+            id = 'finn';
+        } else if (window.location.search.includes('holley')) {
+            id = 'holley';
+        } else if (window.location.search.includes('cruz')) {
+            id = 'cruz';
+        } else if (window.location.search.includes('storm')) {
+            id = 'storm';
+        }
 
-            // Tenta encontrar a chave correspondendo ignorando maiúsculas/minúsculas
-            const keys = Object.keys(personagens);
-            const matchKey = keys.find(k => k.toLowerCase() === rawId.toLowerCase())
-                // fallback: compara com o nome legível
-                || keys.find(k => (personagens[k].nome || '').toLowerCase() === rawId.toLowerCase());
+        // Busca os dados do personagem
+        const p = personagens[id];
 
-            if (!matchKey) {
-                console.warn('Personagem não encontrado:', rawId);
-                return;
-            }
+        // Preenche as informações da página
+        document.querySelector('.descricao-personagem h1').textContent = p.nome;
 
-            const p = personagens[matchKey];
+        document.querySelector('model-viewer').src = p.modelo3d;
 
-            // Ajuste do caminho da imagem: usa a pasta ../imgs/personangens/
-            const viewer = document.querySelector('model-viewer');
-            if (viewer && p.modelo3d) {
-                viewer.src = p.modelo3d;
-                viewer.alt = `Modelo 3D de ${p.nome}`;
-            }
+        const detalhes = document.querySelectorAll('.detalhes-personagem p');
 
-            const title = document.querySelector('.descricao-personagem h1');
-            if (title) title.textContent = p.nome || '';
+        detalhes[0].textContent = p.descricao;
+        detalhes[1].textContent = p.modelo;
+        detalhes[2].textContent = p.filme;
+        detalhes[3].textContent = p.personalidade;
 
-            // Preenche os parágrafos na ordem: descrição, modelo, filme, personalidade
-            const detalhes = document.querySelectorAll('.detalhes-personagem p');
-            if (detalhes && detalhes.length >= 4) {
-                detalhes[0].textContent = p.descricao || '';
-                detalhes[1].textContent = p.modelo || '';
-                detalhes[2].textContent = p.filme || '';
-                detalhes[3].textContent = p.personalidade || '';
-            } else {
-                // fallback: procura os h2 e usa o nextElementSibling
-                document.querySelectorAll('.detalhes-personagem h2').forEach(h => {
-                    const key = h.textContent.trim().toLowerCase();
-                    const target = h.nextElementSibling;
-                    if (!target) return;
-                    if (key.startsWith('descr')) target.textContent = p.descricao || '';
-                    else if (key.startsWith('modelo')) target.textContent = p.modelo || '';
-                    else if (key.includes('apari')) target.textContent = p.filme || '';
-                    else if (key.includes('personal')) target.textContent = p.personalidade || '';
-                });
-            }
-        })();
+
+
     </script>
 
 </body>
