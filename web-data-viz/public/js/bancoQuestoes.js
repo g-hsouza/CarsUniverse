@@ -443,14 +443,6 @@ const listaDeQuestoesPersonalidade = [
         alternativaC: "Frequentemente",
         alternativaD: "Sempre"
     },
-    {
-        pergunta: "Valorizo minhas conquistas sem me considerar superior às outras pessoas.",
-        categoria: "Humildade",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
 
     // AMBIÇÃO
 
@@ -464,14 +456,6 @@ const listaDeQuestoesPersonalidade = [
     },
     {
         pergunta: "Estou disposto a sair da minha zona de conforto para alcançar meus objetivos.",
-        categoria: "Ambição",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
-    {
-        pergunta: "Procuro constantemente oportunidades para crescer pessoal e profissionalmente.",
         categoria: "Ambição",
         alternativaA: "Nunca",
         alternativaB: "Raramente",
@@ -497,14 +481,6 @@ const listaDeQuestoesPersonalidade = [
         alternativaC: "Frequentemente",
         alternativaD: "Sempre"
     },
-    {
-        pergunta: "Procuro oferecer ajuda quando percebo que alguém está enfrentando uma dificuldade.",
-        categoria: "Empatia",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
 
     // LIDERANÇA
 
@@ -518,14 +494,6 @@ const listaDeQuestoesPersonalidade = [
     },
     {
         pergunta: "Sinto-me confortável em orientar outras pessoas na realização de uma tarefa.",
-        categoria: "Liderança",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
-    {
-        pergunta: "Quando um grupo enfrenta dificuldades, procuro ajudar a encontrar um caminho para continuar.",
         categoria: "Liderança",
         alternativaA: "Nunca",
         alternativaB: "Raramente",
@@ -551,14 +519,6 @@ const listaDeQuestoesPersonalidade = [
         alternativaC: "Frequentemente",
         alternativaD: "Sempre"
     },
-    {
-        pergunta: "Consigo manter meu esforço mesmo quando os resultados demoram a aparecer.",
-        categoria: "Persistência",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
 
     // CRIATIVIDADE
 
@@ -572,14 +532,6 @@ const listaDeQuestoesPersonalidade = [
     },
     {
         pergunta: "Costumo imaginar possibilidades diferentes antes de tomar uma decisão.",
-        categoria: "Criatividade",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
-    {
-        pergunta: "Tenho facilidade para pensar em novas ideias quando estou diante de um desafio.",
         categoria: "Criatividade",
         alternativaA: "Nunca",
         alternativaB: "Raramente",
@@ -605,14 +557,6 @@ const listaDeQuestoesPersonalidade = [
         alternativaC: "Frequentemente",
         alternativaD: "Sempre"
     },
-    {
-        pergunta: "Organizo minhas tarefas para conseguir cumprir os prazos estabelecidos.",
-        categoria: "Responsabilidade",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
 
     // SOCIABILIDADE
 
@@ -626,14 +570,6 @@ const listaDeQuestoesPersonalidade = [
     },
     {
         pergunta: "Gosto de participar de atividades que envolvem interação com outras pessoas.",
-        categoria: "Sociabilidade",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
-    {
-        pergunta: "Costumo contribuir para manter um bom relacionamento entre as pessoas de um grupo.",
         categoria: "Sociabilidade",
         alternativaA: "Nunca",
         alternativaB: "Raramente",
@@ -659,14 +595,6 @@ const listaDeQuestoesPersonalidade = [
         alternativaC: "Frequentemente",
         alternativaD: "Sempre"
     },
-    {
-        pergunta: "Quando estou em um ambiente novo, procuro me ajustar às circunstâncias.",
-        categoria: "Adaptabilidade",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    },
 
     // COMPETITIVIDADE
 
@@ -686,14 +614,6 @@ const listaDeQuestoesPersonalidade = [
         alternativaC: "Frequentemente",
         alternativaD: "Sempre"
     },
-    {
-        pergunta: "Quando alguém alcança um resultado melhor que o meu, sinto vontade de melhorar meu próprio desempenho.",
-        categoria: "Competitividade",
-        alternativaA: "Nunca",
-        alternativaB: "Raramente",
-        alternativaC: "Frequentemente",
-        alternativaD: "Sempre"
-    }
 
 ];
 
