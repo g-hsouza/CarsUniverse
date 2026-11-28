@@ -23,14 +23,20 @@ function registrarTentativaConhecimento(req, res) {
             console.log("Tentativa inserida com id: ", idTentativa);
 
             // se houver desempenho por categoria, insere os registros
-            var promessas = [];
-            if (desempenho && typeof desempenho === 'object') {
-                Object.keys(desempenho).forEach(function (categoria) {
-                    var cat = categoria;
-                    var certas = desempenho[categoria].certas || 0;
-                    var erradas = desempenho[categoria].erradas || 0;
-                    promessas.push(tentativaModel.inserirResultadoTentativa(idTentativa, cat, certas, erradas));
-                });
+            var categorias = Object.keys(desempenho);
+
+            for (var i = 0; i < categorias.length; i++) {
+                var categoria = categorias[i];
+
+                var certas = desempenho[categoria].certas;
+                var erradas = desempenho[categoria].erradas;
+
+                tentativaModel.inserirResultadoTentativa(
+                    idTentativa,
+                    categoria,
+                    certas,
+                    erradas
+                );
             }
 
             Promise.all(promessas)
@@ -48,7 +54,7 @@ function registrarTentativaConhecimento(req, res) {
         });
 }
 
-function registrarTentativaPersonalidade (req, res) {
+function registrarTentativaPersonalidade(req, res) {
     var fkUsuario = req.body.fkUsuario;
     var fkPersonagem = req.body.fkPersonagem;
 
@@ -78,7 +84,7 @@ function registrarTentativaPersonalidade (req, res) {
             console.log(erro);
             res.status(500).json(erro);
         });
-    }
+}
 
 module.exports = {
     registrarTentativaConhecimento,
