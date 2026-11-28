@@ -119,9 +119,24 @@
 
 
         function sortearQuestoes() {
-            const questoesEmbaralhadas = [...listaDeQuestoesConhecimento];
-            questoesEmbaralhadas.sort(() => Math.random() - 0.5);
-            questoesDoQuiz = questoesEmbaralhadas.slice(0, 15);
+            // const questoesEmbaralhadas = [...listaDeQuestoesConhecimento];
+            // questoesEmbaralhadas.sort(() => Math.random() - 0.5);
+            // questoesDoQuiz = questoesEmbaralhadas.slice(0, 15);
+
+            questoesDoQuiz = [];
+            let indicesQuestoes = [];
+
+            while (indicesQuestoes.length < 15){
+                let aleatorio = Math.floor(Math.random() * 40);
+
+                if (!indicesQuestoes.includes(aleatorio)){
+                    indicesQuestoes.push(aleatorio)
+                }
+            }
+
+            for (let i = 0; i < indicesQuestoes.length; i++){
+                questoesDoQuiz.push(listaDeQuestoesConhecimento[indicesQuestoes[i]])
+            }
         }
 
         function onloadEsconder() {
